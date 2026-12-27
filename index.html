@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry — 29 MCQs (Bilingual EN / UZ)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #f0fdfa;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .stat-correct { color: var(--success); }
+    .stat-wrong { color: var(--error); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    select, .seg-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    select {
+      max-width: 100%;
+    }
+
+    select:hover, .seg-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .summary-card.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .summary-score {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .q-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .peek-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .peek-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-title-en {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .q-title-uz {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .q-block {
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .opt-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .opt-en {
+      font-weight: 500;
+    }
+
+    .opt-uz {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .explanation.is-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-header.ok { color: var(--success); }
+    .exp-header.bad { color: var(--error); }
+
+    .exp-lang-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .lang-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px; }
+      .brand-sub { display: none; }
+      .q-card { padding: 18px 16px; }
+      .stats-pill { padding: 5px 10px; font-size: 12px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Chemistry — 29 MCQs</span>
+        <span class="brand-sub">Bilingual Study Mode • English & O‘zbekcha</span>
+      </div>
+
+      <div class="stats-pill" title="Results / Natijalar">
+        <span id="answeredCount">0/29</span>
+        <span>•</span>
+        <span class="stat-correct" id="correctCount">✓ 0</span>
+        <span class="stat-wrong" id="wrongCount">✕ 0</span>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme / Mavzu">🌙</button>
+        <button class="icon-btn" id="resetBtn" title="Reset / Qayta boshlash">↻ Reset</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="filter-group">
+          <button class="seg-btn active" data-lang="both">EN + UZ (Ikkalasi)</button>
+          <button class="seg-btn" data-lang="en">Only EN (Imtihon rejimi)</button>
+          <button class="seg-btn" data-lang="uz">Faqat UZ</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="seg-btn active" data-filter="all">All (29)</button>
+          <button class="seg-btn" data-filter="unanswered">Unanswered</button>
+          <button class="seg-btn" data-filter="wrong">Wrong</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <select id="topicSelect" aria-label="Filter by section">
+          <option value="all">All Topics / Barcha mavzular (29 questions)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <div class="summary-score" id="finalScore">0%</div>
+      <p class="summary-text" id="finalDetail">You answered 0 out of 29 correctly.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="retryWrongBtn">Retry Wrong / Xatolarni qayta ishlash</button>
+        <button class="icon-btn" id="resetAllFromSummary">Start Over / Noldan boshlash</button>
+      </div>
+    </section>
+
+    <div class="quiz-list" id="quizList"></div>
+  </main>
+
+  <script>
+    const questions = [
+  {
+    "id": 1,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "In a Daniell cell, Zn metal is used as:",
+    "qUz": "Daniell elementida rux (Zn) metalli nima sifatida ishlatiladi?",
+    "optsEn": [
+      "Anode",
+      "Cathode",
+      "Electrolyte",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Anod",
+      "Katod",
+      "Elektrolit",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "In a Daniell cell (Zn | Zn²⁺ || Cu²⁺ | Cu), zinc has a lower reduction potential (-0.76 V), so it undergoes oxidation and acts as the anode.",
+    "expUz": "Daniell elementida (Zn | Zn²⁺ || Cu²⁺ | Cu) ruxning qaytarilish potensiali pastroq (-0.76 V) bo‘lgani uchun u oksidlanadi va anod vazifasini bajaradi."
+  },
+  {
+    "id": 2,
+    "secEn": "Corrosion & Protection",
+    "secUz": "Korroziya va himoya usullari",
+    "qEn": "Dry corrosion is also called:",
+    "qUz": "Quruq korroziya yana qanday ataladi?",
+    "optsEn": [
+      "Electrochemical corrosion",
+      "Chemical corrosion",
+      "Stress corrosion",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Elektrokimyoviy korroziya",
+      "Kimyoviy korroziya",
+      "Kuchlanish korroziyasi",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Dry corrosion occurs through direct chemical reaction of metals with dry gases (like O₂, SO₂, Cl₂) without a liquid electrolyte, so it is called chemical corrosion.",
+    "expUz": "Quruq korroziya suyuq elektrolit ishtirokisiz metallarning quruq gazlar (O₂, SO₂, Cl₂) bilan bevosita reaksiyasi natijasida yuz beradi, shuning uchun kimyoviy korroziya deyiladi."
+  },
+  {
+    "id": 3,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "The potential of the Calomel electrode for saturated KCl solution is:",
+    "qUz": "To‘yingan KCl eritmasi uchun Kalomel elektrodining potensiali nechaga teng?",
+    "optsEn": [
+      "+0.334 V",
+      "0 V",
+      "+0.241 V",
+      "None of these"
+    ],
+    "optsUz": [
+      "+0.334 V",
+      "0 V",
+      "+0.241 V",
+      "Bularning hech biri"
+    ],
+    "answer": 2,
+    "expEn": "The Saturated Calomel Electrode (SCE) has a standard reduction potential of +0.241 V (often rounded to +0.241 V or +0.242 V) vs. SHE at 25 °C.",
+    "expUz": "To‘yingan kalomel elektrodining (SCE) 25 °C dagi standart potensiali standart vodorod elektrodiga nisbatan +0.241 V ga teng."
+  },
+  {
+    "id": 4,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "Primary batteries are:",
+    "qUz": "Birlamchi (primary) batareyalar:",
+    "optsEn": [
+      "Rechargeable",
+      "Not rechargeable",
+      "Fuel cells",
+      "None of these"
+    ],
+    "optsUz": [
+      "Qayta zaryadlanadigan",
+      "Qayta zaryadlanmaydigan",
+      "Yonilg‘i elementlari",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Primary batteries (e.g., dry cell, alkaline battery) rely on irreversible cell reactions and cannot be recharged once discharged.",
+    "expUz": "Birlamchi batareyalarda (masalan, oddiy ishqoriy batareyalar) kimyoviy reaksiya qaytmas bo‘lib, ularni qayta zaryadlab bo‘lmaydi."
+  },
+  {
+    "id": 5,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "Li-ion is an example of a:",
+    "qUz": "Litiy-ion (Li-ion) batareyasi quyidagilardan qaysi biriga misol bo‘la oladi?",
+    "optsEn": [
+      "Primary battery",
+      "Secondary battery",
+      "Reserve battery",
+      "None of these"
+    ],
+    "optsUz": [
+      "Birlamchi batareya",
+      "Ikkilamchi batareya (akkumulyator)",
+      "Zaxira batareya",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Lithium-ion (Li-ion) batteries are rechargeable storage cells, making them secondary batteries.",
+    "expUz": "Litiy-ion (Li-ion) batareyalarini ko‘p marta qayta zaryadlash mumkin bo‘lgani uchun ular ikkilamchi batareyalar (akkumulyatorlar) hisoblanadi."
+  },
+  {
+    "id": 6,
+    "secEn": "Corrosion & Protection",
+    "secUz": "Korroziya va himoya usullari",
+    "qEn": "Galvanization is the process of coating Iron (Fe) metal with which metal?",
+    "qUz": "Galvanizatsiya — bu temir (Fe) metallini qaysi metall bilan qoplash jarayoni?",
+    "optsEn": [
+      "Tin",
+      "Gold",
+      "Zinc",
+      "Copper"
+    ],
+    "optsUz": [
+      "Qalay (Tin)",
+      "Oltin (Gold)",
+      "Rux (Zinc)",
+      "Mis (Copper)"
+    ],
+    "answer": 2,
+    "expEn": "Galvanization coats iron or steel with a protective layer of zinc (Zn), which acts as a sacrificial anode to prevent rusting.",
+    "expUz": "Galvanizatsiyada temir yoki po‘lat yuzasi rux (Zn) qatlami bilan qoplanadi; rux temirni zanglashdan himoya qiladi."
+  },
+  {
+    "id": 7,
+    "secEn": "Corrosion & Protection",
+    "secUz": "Korroziya va himoya usullari",
+    "qEn": "The chemical composition of the corrosion product of Iron (Rust) is:",
+    "qUz": "Temir korroziyasi mahsuloti (zang) ning kimyoviy tarkibi qanday?",
+    "optsEn": [
+      "Fe₂O₃·3H₂O",
+      "Fe₂O₃",
+      "Fe₃O₄",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Fe₂O₃·3H₂O",
+      "Fe₂O₃",
+      "Fe₃O₄",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "Rust is hydrated iron(III) oxide, commonly written as Fe₂O₃·xH₂O or Fe₂O₃·3H₂O.",
+    "expUz": "Zang — gidratlangan temir(III) oksidi bo‘lib, odatda Fe₂O₃·3H₂O (yoki Fe₂O₃·xH₂O) formulasi bilan ifodalanadi."
+  },
+  {
+    "id": 8,
+    "secEn": "Metal Finishing & Plating",
+    "secUz": "Metallarga ishlov berish va qoplamalar",
+    "qEn": "What is the thickness of decorative chrome plating?",
+    "qUz": "Dekorativ xrom qoplamasining qalinligi qancha bo‘ladi?",
+    "optsEn": [
+      "3 – 100 µm",
+      "2.5 – 300 µm",
+      "0.25 – 0.75 µm",
+      "2 – 10 µm"
+    ],
+    "optsUz": [
+      "3 – 100 µm",
+      "2.5 – 300 µm",
+      "0.25 – 0.75 µm",
+      "2 – 10 µm"
+    ],
+    "answer": 2,
+    "expEn": "Decorative chrome plating uses a very thin layer (0.25 – 0.75 µm) over nickel for shine and tarnish resistance, whereas hard chrome is 2.5 – 300 µm.",
+    "expUz": "Dekorativ xrom qoplamasi yaltiroqlik berish uchun juda yupqa (0.25 – 0.75 µm) qilib qoplanadi (qattiq xrom esa 2.5 – 300 µm bo‘ladi)."
+  },
+  {
+    "id": 9,
+    "secEn": "Metal Finishing & Plating",
+    "secUz": "Metallarga ishlov berish va qoplamalar",
+    "qEn": "Both conductors and insulators can be plated by:",
+    "qUz": "Ham o‘tkazgichlar, ham izolyatorlar (dielektriklar) qaysi usul yordamida qoplanishi mumkin?",
+    "optsEn": [
+      "Electroplating",
+      "Electroless plating",
+      "Electropolishing",
+      "None of these"
+    ],
+    "optsUz": [
+      "Elektrokimyoviy qoplash (Electroplating)",
+      "Elektrsiz kimyoviy qoplash (Electroless plating)",
+      "Elektropolirovka",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Electroless plating uses a chemical reducing agent instead of external electric current, allowing non-conductors (plastics, ceramics, glass) as well as metals to be coated.",
+    "expUz": "Elektrsiz qoplashda (electroless plating) tashqi elektr toki emas, kimyoviy qaytaruvchi ishlatiladi, shu bois metallar bilan birga plastik va shisha kabi izolyatorlarni ham qoplash mumkin."
+  },
+  {
+    "id": 10,
+    "secEn": "Metal Finishing & Plating",
+    "secUz": "Metallarga ishlov berish va qoplamalar",
+    "qEn": "The reducing agent used in the electroless plating of copper is:",
+    "qUz": "Misni elektrsiz qoplashda (electroless plating) qo‘llaniladigan qaytaruvchi modda qaysi?",
+    "optsEn": [
+      "Formaldehyde",
+      "Sodium hypophosphite",
+      "Sulfuric acid",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Formaldegid (Formaldehyde)",
+      "Natriy gipofosfit (Sodium hypophosphite)",
+      "Sulfat kislota",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "Formaldehyde (HCHO) is the standard reducing agent for electroless copper plating (whereas sodium hypophosphite is used for electroless nickel).",
+    "expUz": "Misni elektrsiz qoplashda qaytaruvchi sifatida formaldegid (HCHO) ishlatiladi (natriy gipofosfit esa nikel qoplashda qo‘llaniladi)."
+  },
+  {
+    "id": 11,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "The equation of Gibbs free energy change in an electrochemical cell is:",
+    "qUz": "Elektrokimyoviy elementda Gibbs erkin energiya o‘zgarishi tenglamasi qaysi?",
+    "optsEn": [
+      "-ΔG = FE",
+      "ΔG = 0",
+      "G = nFE",
+      "-ΔG = nFE"
+    ],
+    "optsUz": [
+      "-ΔG = FE",
+      "ΔG = 0",
+      "G = nFE",
+      "-ΔG = nFE"
+    ],
+    "answer": 3,
+    "expEn": "The electrical work done by a galvanic cell equals the decrease in Gibbs free energy: ΔG = -nFE, or -ΔG = nFE.",
+    "expUz": "Galvanik element bajargan maksimal elektr ishi erkin energiya kamayishiga teng: ΔG = -nFE yoki -ΔG = nFE."
+  },
+  {
+    "id": 12,
+    "secEn": "Corrosion & Protection",
+    "secUz": "Korroziya va himoya usullari",
+    "qEn": "How does the corrosion rate change with decreasing pH?",
+    "qUz": "Korroziya tezligi pH kamayishi (kislotalilik ortishi) bilan qanday o‘zgaradi?",
+    "optsEn": [
+      "Increases",
+      "Decreases",
+      "It first increases and then decreases",
+      "It first decreases and then increases"
+    ],
+    "optsUz": [
+      "Ortadi (kuchayadi)",
+      "Kamayadi",
+      "Avval ortadi, keyin kamayadi",
+      "Avval kamayadi, keyin ortadi"
+    ],
+    "answer": 0,
+    "expEn": "Lower pH means higher H⁺ concentration (more acidic environment), which accelerates hydrogen evolution and increases the corrosion rate.",
+    "expUz": "pH kamayishi muhitda H⁺ ionlari ko‘payishini (kislotalilik ortishini) bildiradi, bu esa vodorod ajralishini tezlashtirib korroziya tezligini oshiradi."
+  },
+  {
+    "id": 13,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "An example of an Ion-Selective Electrode (ISE) is:",
+    "qUz": "Ion-selektiv elektrodga misol qaysi?",
+    "optsEn": [
+      "Glass Electrode",
+      "Calomel Electrode",
+      "Standard Hydrogen Electrode",
+      "Zn / Zn²⁺"
+    ],
+    "optsUz": [
+      "Shisha elektrod (Glass Electrode)",
+      "Kalomel elektrod",
+      "Standart elektrod",
+      "Zn / Zn²⁺"
+    ],
+    "answer": 0,
+    "expEn": "A glass electrode responds selectively to hydrogen ions (H⁺) to measure pH, making it a classic ion-selective electrode.",
+    "expUz": "Shisha elektrod eritmadagi vodorod ionlari (H⁺) konsentratsiyasiga tanlab sezgir bo‘lib, pH o‘lchashda ion-selektiv elektrod sifatida ishlatiladi."
+  },
+  {
+    "id": 14,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "The addition (gain) of electrons is called:",
+    "qUz": "Elektronlarning birikishi (qabul qilinishi) nima deb ataladi?",
+    "optsEn": [
+      "Hydrogenation",
+      "Reduction",
+      "Oxidation",
+      "None of these"
+    ],
+    "optsUz": [
+      "Gidrogenlash",
+      "Qaytarilish (Reduction)",
+      "Oksidlanish (Oxidation)",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "OIL RIG: Oxidation Is Loss of electrons, Reduction Is Gain of electrons.",
+    "expUz": "Kimyoda elektron qabul qilish jarayoni qaytarilish (Reduction), elektron berish esa oksidlanish (Oxidation) deyiladi."
+  },
+  {
+    "id": 15,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "The loss of electrons is called:",
+    "qUz": "Elektronlarning yo‘qotilishi (berilishi) nima deb ataladi?",
+    "optsEn": [
+      "Hydrogenation",
+      "Reduction",
+      "Oxidation",
+      "None of these"
+    ],
+    "optsUz": [
+      "Gidrogenlash",
+      "Qaytarilish (Reduction)",
+      "Oksidlanish (Oxidation)",
+      "Bularning hech biri"
+    ],
+    "answer": 2,
+    "expEn": "Oxidation is defined as the loss of electrons by an atom, ion, or molecule.",
+    "expUz": "Atom, ion yoki molekulaning elektron berishi (yo‘qotishi) oksidlanish (Oxidation) deb ataladi."
+  },
+  {
+    "id": 16,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "‘PPM’ stands for:",
+    "qUz": "‘PPM’ qisqartmasi nimani anglatadi?",
+    "optsEn": [
+      "Parts Per Milliliter",
+      "Parts Per Million",
+      "Parts Per Meter",
+      "None of these"
+    ],
+    "optsUz": [
+      "Parts Per Milliliter",
+      "Parts Per Million (milliondan bir ulush)",
+      "Parts Per Meter",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "PPM stands for Parts Per Million (1 mg/L in dilute aqueous solutions), commonly used to express water hardness and impurity levels.",
+    "expUz": "PPM — Parts Per Million (milliondan bir ulush, suvli eritmalarda 1 mg/L ga teng) bo‘lib, suv qattiqligini o‘lchashda ishlatiladi."
+  },
+  {
+    "id": 17,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "A nanometer (nanomaterial scale) is equal to:",
+    "qUz": "Bir nanometr (nanomaterial o‘lchov birligi) nimaga teng?",
+    "optsEn": [
+      "10⁻⁹ m",
+      "10⁻⁶ m",
+      "10⁻¹⁰ m",
+      "None of the above"
+    ],
+    "optsUz": [
+      "10⁻⁹ m",
+      "10⁻⁶ m",
+      "10⁻¹⁰ m",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "1 nanometer (nm) = 10⁻⁹ meters (one-billionth of a meter); nanomaterials have dimensions in the 1–100 nm range.",
+    "expUz": "1 nanometr (nm) = 10⁻⁹ metrga (metrning milliarddan bir qismiga) teng; nanomateriallar 1–100 nm o‘lchamda bo‘ladi."
+  },
+  {
+    "id": 18,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Which of the following is called Buckminsterfullerene?",
+    "qUz": "Quyidagilardan qaysi biri Bukminsterfulleren deb ataladi?",
+    "optsEn": [
+      "C₇₀",
+      "C₇₈",
+      "C₇₆",
+      "C₆₀"
+    ],
+    "optsUz": [
+      "C₇₀",
+      "C₇₈",
+      "C₇₆",
+      "C₆₀"
+    ],
+    "answer": 3,
+    "expEn": "C₆₀ (buckyball) is a spherical carbon allotrope with 60 carbon atoms arranged in 20 hexagons and 12 pentagons like a soccer ball.",
+    "expUz": "C₆₀ — futbol to‘pi shaklidagi 60 ta uglerod atomidan iborat sferik molekula bo‘lib, Bukminsterfulleren deb ataladi."
+  },
+  {
+    "id": 19,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Potable (portable) water means:",
+    "qUz": "Ichimlikka yaroqli suv (Potable water) nimani anglatadi?",
+    "optsEn": [
+      "Sea water",
+      "Sewage water",
+      "Drinking water",
+      "Hard water"
+    ],
+    "optsUz": [
+      "Dengiz suvi",
+      "Oqova suv",
+      "Ichimlik suvi",
+      "Qattiq suv"
+    ],
+    "answer": 2,
+    "expEn": "Potable water (often typoed as 'portable water' in exam sheets) is clean, safe water suitable for human drinking.",
+    "expUz": "Potable water (imtihon varaqasida 'portable water' deb yozilgan) — inson iste’moli uchun xavfsiz va toza ichimlik suvi."
+  },
+  {
+    "id": 20,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "The pH value of drinking water should be:",
+    "qUz": "Ichimlik suvining pH qiymati qancha bo‘lishi kerak?",
+    "optsEn": [
+      "pH 6.5 – 8.5",
+      "pH 5.0 – 6.5",
+      "pH 4.5 – 7.0",
+      "None of the above"
+    ],
+    "optsUz": [
+      "pH 6.5 – 8.5",
+      "pH 5.0 – 6.5",
+      "pH 4.5 – 7.0",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "WHO and national drinking water standards specify a safe pH range of 6.5 to 8.5.",
+    "expUz": "JSST va xalqaro standartlarga ko‘ra ichimlik suvining pH ko‘rsatkichi 6.5 dan 8.5 gacha bo‘lishi kerak."
+  },
+  {
+    "id": 22,
+    "secEn": "Metal Finishing & Plating",
+    "secUz": "Metallarga ishlov berish va qoplamalar",
+    "qEn": "What is the thickness of Hard chrome plating?",
+    "qUz": "Qattiq xrom qoplamasining qalinligi qancha bo‘ladi?",
+    "optsEn": [
+      "3 – 100 µm",
+      "2.5 – 300 µm",
+      "0.25 – 0.75 µm",
+      "2 – 10 µm"
+    ],
+    "optsUz": [
+      "3 – 100 µm",
+      "2.5 – 300 µm",
+      "0.25 – 0.75 µm",
+      "2 – 10 µm"
+    ],
+    "answer": 1,
+    "expEn": "Hard (industrial/engineering) chrome plating is applied thickly at 2.5 – 300 µm for wear resistance and low friction.",
+    "expUz": "Qattiq (sanoat) xrom qoplamasi yeyilishga chidamlilikni oshirish uchun 2.5 – 300 µm qalinlikda qoplanadi."
+  },
+  {
+    "id": 23,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Which indicator is used in the determination of Total hardness of a hard water sample?",
+    "qUz": "Qattiq suv namunasining umumiy qattiqligini aniqlashda qaysi indikator ishlatiladi?",
+    "optsEn": [
+      "Phenolphthalein",
+      "Eriochrome Black-T",
+      "HCl",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Fenolftalein",
+      "Erioxrom qora-T (Eriochrome Black-T)",
+      "HCl",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 1,
+    "expEn": "In EDTA complexometric titration at pH ~10, Eriochrome Black-T (EBT) forms a wine-red complex with Ca²⁺/Mg²⁺ and turns sky-blue at the endpoint.",
+    "expUz": "EDTA titrlash usulida (pH ~10 muhitda) Erioxrom qora-T (EBT) indikatori Ca²⁺/Mg²⁺ ionlari bilan qizil rang beradi va reaksiya oxirida ko‘k rangga o‘tadi."
+  },
+  {
+    "id": 24,
+    "secEn": "Polymers",
+    "secUz": "Polimerlar",
+    "qEn": "Polymers are macromolecules obtained by the addition (joining) of ____?",
+    "qUz": "Polimerlar — ____ birikishi natijasida hosil bo‘ladigan yuqori molekulali birikmalardir?",
+    "optsEn": [
+      "Monomers",
+      "Initiators",
+      "Catalysts",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Monomerlar (Monomers)",
+      "Initsiatorlar",
+      "Katalizatorlar",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 0,
+    "expEn": "Polymers ('poly' = many, 'mer' = parts) are large chain molecules built by repeatedly linking small repeating units called monomers.",
+    "expUz": "Polimerlar ko‘plab kichik takrorlanuvchi bo‘g‘inlar — monomerlarning o‘zaro birikishidan hosil bo‘ladigan makromolekulalardir."
+  },
+  {
+    "id": 25,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Which indicator is used in the determination of Chemical Oxygen Demand (COD) of a wastewater sample?",
+    "qUz": "Oqova suv namunasining kimyoviy kislorodga bo‘lgan ehtiyojini (COD) aniqlashda qaysi indikator ishlatiladi?",
+    "optsEn": [
+      "Phenolphthalein",
+      "Eriochrome Black-T",
+      "Ferroin Indicator",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Fenolftalein",
+      "Erioxrom qora-T",
+      "Ferroin indikatori (Ferroin Indicator)",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 2,
+    "expEn": "During COD back-titration with Ferrous Ammonium Sulfate (FAS), Ferroin indicator changes sharply from blue-green to reddish-brown.",
+    "expUz": "COD ni aniqlashda ortiqcha bixromatni Mor tuzi (FAS) bilan titrlashda Ferroin indikatori ko‘k-yashildan qizg‘ish-jigarrangga o‘tadi."
+  },
+  {
+    "id": 26,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "An example of a reference electrode is:",
+    "qUz": "Taqqoslash (yo‘naltiruvchi) elektrodiga misol qaysi?",
+    "optsEn": [
+      "Glass Electrode",
+      "Calomel Electrode",
+      "Standard electrode",
+      "Zn / Zn²⁺"
+    ],
+    "optsUz": [
+      "Shisha elektrod",
+      "Kalomel elektrod (Calomel Electrode)",
+      "Standart elektrod",
+      "Zn / Zn²⁺"
+    ],
+    "answer": 1,
+    "expEn": "A Calomel electrode (Hg/Hg₂Cl₂/KCl) maintains a constant, known potential and is widely used as a secondary reference electrode.",
+    "expUz": "Kalomel elektrod (Hg/Hg₂Cl₂/KCl) o‘zgarmas va aniq potensialga ega bo‘lgani uchun ikkilamchi taqqoslash (reference) elektrodi sifatida ishlatiladi."
+  },
+  {
+    "id": 27,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "In a Daniell cell, Cu metal is used as:",
+    "qUz": "Daniell elementida mis (Cu) metalli nima sifatida ishlatiladi?",
+    "optsEn": [
+      "Anode",
+      "Cathode",
+      "Electrolyte",
+      "None of the above"
+    ],
+    "optsUz": [
+      "Anod",
+      "Katod",
+      "Elektrolit",
+      "Yuqoridagilardan hech biri"
+    ],
+    "answer": 1,
+    "expEn": "In a Daniell cell, Cu²⁺ ions gain electrons (reduction) at the copper electrode, making Cu the cathode (+0.34 V).",
+    "expUz": "Daniell elementida Cu²⁺ ionlari elektron qabul qilib qaytariladi, shuning uchun mis (Cu) katod (+0.34 V) vazifasini bajaradi."
+  },
+  {
+    "id": 28,
+    "secEn": "Electrochemistry & Batteries",
+    "secUz": "Elektrokimyo va batareyalar",
+    "qEn": "The addition of electrons is called:",
+    "qUz": "Elektronlarning qo‘shilishi (birikishi) nima deb ataladi?",
+    "optsEn": [
+      "Hydrogenation",
+      "Reduction",
+      "Oxidation",
+      "None of these"
+    ],
+    "optsUz": [
+      "Gidrogenlash",
+      "Qaytarilish (Reduction)",
+      "Oksidlanish (Oxidation)",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Gaining electrons reduces the oxidation state of a species, which is called Reduction.",
+    "expUz": "Elektronlar qo‘shilishi oksidlanish darajasini kamaytiradi va bu jarayon qaytarilish (Reduction) deyiladi."
+  },
+  {
+    "id": 29,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Temporary hardness of water is caused due to the presence of:",
+    "qUz": "Suvning vaqtinchalik qattiqligi qaysi modda mavjudligi tufayli yuzaga keladi?",
+    "optsEn": [
+      "Ca(HCO₃)₂",
+      "CaCO₃",
+      "Ca(OH)₂",
+      "None of these"
+    ],
+    "optsUz": [
+      "Ca(HCO₃)₂",
+      "CaCO₃",
+      "Ca(OH)₂",
+      "Bularning hech biri"
+    ],
+    "answer": 0,
+    "expEn": "Temporary (carbonate) hardness is caused by dissolved bicarbonates of calcium and magnesium—Ca(HCO₃)₂ and Mg(HCO₃)₂—and can be removed by boiling.",
+    "expUz": "Vaqtinchalik qattiqlik suvda erigan kalsiy va magniy gidrokarbonatlari — Ca(HCO₃)₂ va Mg(HCO₃)₂ tufayli yuzaga keladi va qaynatish orqali yo‘qotiladi."
+  },
+  {
+    "id": 30,
+    "secEn": "Water Treatment & Nanomaterials",
+    "secUz": "Suvni tozalash va nanomateriallar",
+    "qEn": "Permanent hardness of water is caused due to the presence of:",
+    "qUz": "Suvning doimiy qattiqligi qaysi modda mavjudligi tufayli yuzaga keladi?",
+    "optsEn": [
+      "Ca(HCO₃)₂",
+      "CaCl₂",
+      "Ca(OH)₂",
+      "None of these"
+    ],
+    "optsUz": [
+      "Ca(HCO₃)₂",
+      "CaCl₂",
+      "Ca(OH)₂",
+      "Bularning hech biri"
+    ],
+    "answer": 1,
+    "expEn": "Permanent (non-carbonate) hardness is caused by chlorides and sulfates of calcium and magnesium (CaCl₂, MgCl₂, CaSO₄, MgSO₄) and cannot be removed by boiling.",
+    "expUz": "Doimiy qattiqlik kalsiy va magniyning xlorid hamda sulfat tuzlari (CaCl₂, MgCl₂, CaSO₄, MgSO₄) tufayli kelib chiqadi va qaynatish bilan ketmaydi."
+  }
+];
+
+    const letters = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "sambhram_chem_quiz_v1";
+    const THEME_KEY = "sambhram_chem_theme";
+    const LANG_KEY = "sambhram_chem_lang";
+
+    let userAnswers = {};
+    try {
+      userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      userAnswers = {};
+    }
+
+    let peekedQuestions = {};
+    let currentTopic = "all";
+    let currentFilter = "all";
+    let langMode = "both";
+    try {
+      langMode = localStorage.getItem(LANG_KEY) || "both";
+    } catch (e) {
+      langMode = "both";
+    }
+
+    const quizList = document.getElementById("quizList");
+    const topicSelect = document.getElementById("topicSelect");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const progressFill = document.getElementById("progressFill");
+    const summaryCard = document.getElementById("summaryCard");
+    const finalScoreEl = document.getElementById("finalScore");
+    const finalDetailEl = document.getElementById("finalDetail");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Populate Topics
+    const uniqueSections = [];
+    questions.forEach(function(q) {
+      if (!uniqueSections.some(function(s) { return s.en === q.secEn; })) {
+        uniqueSections.push({ en: q.secEn, uz: q.secUz });
+      }
+    });
+
+    uniqueSections.forEach(function(sec) {
+      const opt = document.createElement("option");
+      opt.value = sec.en;
+      opt.textContent = sec.en + " — " + sec.uz;
+      topicSelect.appendChild(opt);
+    });
+
+    // Theme Setup
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Sync Language Buttons
+    document.querySelectorAll("[data-lang]").forEach(function(btn) {
+      btn.classList.toggle("active", btn.dataset.lang === langMode);
+      btn.addEventListener("click", function() {
+        langMode = btn.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, langMode); } catch (e) {}
+        peekedQuestions = {};
+        document.querySelectorAll("[data-lang]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderQuiz();
+      });
+    });
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers)); } catch (e) {}
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      answeredCountEl.textContent = answered + "/" + total;
+      correctCountEl.textContent = "✓ " + correct;
+      wrongCountEl.textContent = "✕ " + wrong;
+      progressFill.style.width = ((answered / total) * 100) + "%";
+
+      if (answered === total) {
+        const pct = Math.round((correct / total) * 100);
+        finalScoreEl.textContent = pct + "%";
+        finalDetailEl.textContent = "You answered " + correct + "/" + total + " correctly (" + wrong + " wrong). • Siz " + total + " ta savoldan " + correct + " tasiga to‘g‘ri javob berdingiz.";
+        summaryCard.classList.add("visible");
+      } else {
+        summaryCard.classList.remove("visible");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+
+      const filtered = questions.filter(function(q) {
+        const matchTopic = currentTopic === "all" || q.secEn === currentTopic;
+        const ans = userAnswers[q.id];
+        if (!matchTopic) return false;
+        if (currentFilter === "unanswered") return ans === undefined;
+        if (currentFilter === "wrong") return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizList.innerHTML = '<div class="empty-state">No questions in this filter. / Bu bo‘limda savollar yo‘q.</div>';
+        return;
+      }
+
+      filtered.forEach(function(q) {
+        const chosen = userAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.answer;
+        const isPeeked = !!peekedQuestions[q.id];
+
+        const showEn = langMode === "both" || langMode === "en" || isPeeked;
+        const showUz = langMode === "both" || langMode === "uz" || isPeeked;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = "q-" + q.id;
+
+        const badgeText = langMode === "uz" ? q.secUz : q.secEn;
+        const peekBtnHtml = langMode !== "both"
+          ? '<button class="peek-btn" data-peek="' + q.id + '">' + (isPeeked ? "Hide translation" : (langMode === "en" ? "🇺🇿 Tarjima" : "🇬🇧 English")) + '</button>'
+          : "";
+
+        let questionHtml = "";
+        if (showEn && showUz) {
+          questionHtml =
+            '<div class="q-block">' +
+              '<div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qEn) + '</div>' +
+              '<div class="q-title-uz">' + escapeHtml(q.qUz) + '</div>' +
+            '</div>';
+        } else if (showEn) {
+          questionHtml = '<div class="q-block"><div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qEn) + '</div></div>';
+        } else {
+          questionHtml = '<div class="q-block"><div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qUz) + '</div></div>';
+        }
+
+        const optionsHtml = q.optsEn.map(function(optEnText, idx) {
+          const optUzText = q.optsUz[idx];
+          const safeEn = escapeHtml(optEnText);
+          const safeUz = escapeHtml(optUzText);
+          let cls = "option-btn";
+          if (isAnswered) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+            else cls += " dimmed";
+          }
+
+          let innerOpt = "";
+          if (showEn && showUz && optEnText !== optUzText) {
+            innerOpt =
+              '<span class="opt-content">' +
+                '<span class="opt-en">' + safeEn + '</span>' +
+                '<span class="opt-uz">' + safeUz + '</span>' +
+              '</span>';
+          } else {
+            innerOpt = '<span class="opt-en">' + (showEn ? safeEn : safeUz) + '</span>';
+          }
+
+          return (
+            '<button class="' + cls + '" data-qid="' + q.id + '" data-idx="' + idx + '" ' + (isAnswered ? "disabled" : "") + '>' +
+              '<span class="opt-letter">' + letters[idx] + '</span>' +
+              innerOpt +
+            '</button>'
+          );
+        }).join("");
+
+        let expHtml = "";
+        if (isAnswered) {
+          const safeAns = escapeHtml(q.optsEn[q.answer]);
+          const headerText = isCorrect
+            ? "✓ Correct! / To‘g‘ri javob!"
+            : "✕ Wrong. Correct answer / To‘g‘ri javob: " + letters[q.answer] + ") " + safeAns;
+
+          expHtml =
+            '<div class="explanation ' + (isCorrect ? "is-correct" : "is-wrong") + '">' +
+              '<div class="exp-header ' + (isCorrect ? "ok" : "bad") + '">' + headerText + '</div>' +
+              '<div class="exp-lang-row">' +
+                '<div class="exp-item"><span class="lang-tag">EN</span><span>' + escapeHtml(q.expEn) + '</span></div>' +
+                '<div class="exp-item"><span class="lang-tag">UZ</span><span>' + escapeHtml(q.expUz) + '</span></div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        card.innerHTML =
+          '<div class="q-header">' +
+            '<span class="q-badge">' + badgeText + '</span>' +
+            '<div class="q-header-right">' +
+              peekBtnHtml +
+              '<span class="q-num">Q' + q.id + '</span>' +
+            '</div>' +
+          '</div>' +
+          questionHtml +
+          '<div class="options">' + optionsHtml + '</div>' +
+          expHtml;
+
+        quizList.appendChild(card);
+      });
+    }
+
+    // Event Delegation for Answer & Peek Buttons
+    quizList.addEventListener("click", function(e) {
+      const peekBtn = e.target.closest(".peek-btn");
+      if (peekBtn) {
+        const qid = Number(peekBtn.dataset.peek);
+        peekedQuestions[qid] = !peekedQuestions[qid];
+        renderQuiz();
+        return;
+      }
+
+      const btn = e.target.closest(".option-btn");
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.dataset.qid);
+      const idx = Number(btn.dataset.idx);
+
+      userAnswers[qid] = idx;
+      saveState();
+      updateStats();
+      renderQuiz();
+    });
+
+    // Topic Filter
+    topicSelect.addEventListener("change", function(e) {
+      currentTopic = e.target.value;
+      renderQuiz();
+    });
+
+    // Status Filter Buttons
+    document.querySelectorAll("[data-filter]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("[data-filter]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    // Reset All
+    function resetAll() {
+      userAnswers = {};
+      peekedQuestions = {};
+      saveState();
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("resetAllFromSummary").addEventListener("click", resetAll);
+
+    // Retry Wrong Answers Only
+    document.getElementById("retryWrongBtn").addEventListener("click", function() {
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer) {
+          delete userAnswers[q.id];
+        }
+      });
+      saveState();
+      currentFilter = "unanswered";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "unanswered");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
